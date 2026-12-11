@@ -125,13 +125,25 @@
         </div>
       </div>
 
-      <h3 style="margin-top:28px;">คำสั่งติดตั้งด่วนผ่าน PowerShell (Winget)</h3>
+      <h3 style="margin-top:28px;">คำสั่งติดตั้งด่วนผ่าน PowerShell (Winget — เลือกแบบ User ไม่ต้องใช้ Admin)</h3>
       <div class="code-wrap">
         <button class="copy-btn" onclick="copyCode(this)">Copy</button>
-        <pre>winget install --id Git.Git -e --source winget
-winget install --id GitHub.cli -e --source winget
-winget install --id Python.Python.3.12 -e --source winget
-winget install --id OpenJS.NodeJS.LTS -e --source winget</pre>
+        <pre>winget install --id Git.Git --scope user -e --source winget
+winget install --id Python.Python.3.12 --scope user -e --source winget
+winget install --id OpenJS.NodeJS.LTS --scope user -e --source winget</pre>
+      </div>
+
+      <div class="box" style="margin-top:20px; border-left: 5px solid #dc2626;">
+        <h3 style="color:#dc2626; margin-top:0;">⚠️ กรณีเครื่องติดหน้าต่างถามรหัส Admin (Domain: PEA)</h3>
+        <p class="muted" style="margin-bottom:8px;">หากรัน <code>winget</code> แล้วเด้งถามรหัส Admin (User Account Control) ให้ใช้วิธี <b>Portable / User-level (ไม่ต้องใช้สิทธิ์ Admin)</b> ดังนี้:</p>
+        <ul class="muted" style="margin:0; padding-left:20px;">
+          <li><b>Node.js LTS:</b> โหลดไฟล์แบบ <b>Windows Binary (.zip)</b> จาก <a href="https://nodejs.org/en/download" target="_blank" rel="noopener">nodejs.org</a> แตกใส่ <code>D:\tools\node</code></li>
+          <li><b>Git for Windows:</b> โหลดรุ่น <b>Portable (Thumbdrive edition)</b> จาก <a href="https://git-scm.com/download/win" target="_blank" rel="noopener">git-scm.com</a> แตกใส่ <code>D:\tools\git</code></li>
+          <li><b>GitHub CLI (<code>gh</code>):</b> โหลดไฟล์ <b>.zip</b> จาก <a href="https://github.com/cli/cli/releases" target="_blank" rel="noopener">GitHub Releases</a> แตกใส่ <code>D:\tools\gh</code> (หรือใช้เว็บ github.com แทนได้ ไม่บังคับ)</li>
+          <li><b>Python 3:</b> ใช้ตัวติดตั้งจาก <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">python.org</a> โดย <b>ไม่ต้องติ๊ก Install for all users</b> (จะลงใน User Profile แทน)</li>
+          <li><b>เพิ่ม PATH ระดับ User (ไม่ต้อง Admin):</b> กดปุ่ม Windows พิมพ์ <code>Edit environment variables for your account</code> → เลือก <code>Path</code> → กด <code>New</code> แล้วเพิ่มโฟลเดอร์ที่แตกไฟล์ไว้</li>
+          <li><b>Antigravity (AGY UI):</b> หากตัวติดตั้งถามรหัส Admin ให้ติดต่อ <b>IT Support ประจำเขต</b> ช่วยติดตั้งให้ล่วงหน้าก่อนวันอบรม</li>
+        </ul>
       </div>
 
       <h3 style="margin-top:22px;">ตั้งค่า Git &amp; ล็อกอิน GitHub (ทำครั้งแรกครั้งเดียว)</h3>
