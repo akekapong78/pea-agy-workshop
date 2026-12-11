@@ -235,6 +235,19 @@ gh auth login</pre>
           <li>ตรวจสิทธิ์ก่อนติดตั้งหรือดาวน์โหลดไฟล์</li>
           <li>ให้มนุษย์ตรวจและอนุมัติก่อนส่งหรือเผยแพร่ทุกครั้ง</li>
         </ul>
+        <div style="margin-top:14px; padding-top:12px; border-top:1px dashed #fca5a5;">
+          <strong>✅ ทางเลือกที่ปลอดภัยสำหรับงานประจำ: เก็บ User/Pass ใน Environment Variable (ENV) ถาวร</strong>
+          <p class="muted" style="margin:6px 0 8px;">ไม่ต้องพิมพ์รหัสผ่านลงในแชท — บันทึกไว้ใน Windows User Env ครั้งเดียว แล้วตั้งกฎให้ AI จำว่าไปอ่านจาก <code>env</code> ได้เลย:</p>
+          <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            <pre># 1. บันทึกใน Windows User Environment Variable แบบถาวร (รันใน PowerShell ครั้งเดียว)
+[System.Environment]::SetEnvironmentVariable("PEA_USER", "รหัสพนักงาน", "User")
+[System.Environment]::SetEnvironmentVariable("PEA_PASS", "รหัสผ่านของคุณ", "User")
+
+# 2. จากนั้นพิมพ์ตั้งกฎให้ AI จำ:
+จำไว้เลยว่า ต่อไปถ้าต้องใช้ Username/Password ให้ไปดึงค่า PEA_USER และ PEA_PASS จาก Environment Variable (env) ได้เลย</pre>
+          </div>
+        </div>
       </div>
     </div>
   </section>
