@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>อบรม Antigravity (AGY UI) กฟภ. — คู่มือเตรียมเครื่อง & Lab 1–4</title>
+  <style>
+    :root {
+      --bg: #0f0f0f;
+      --card: #181818;
+      --white: #ffffff;
+      --ink: #111111;
+      --muted: #a3a3a3;
+      --red: #dc2626;
+      --border: #2b2b2b;
+    }
+    * { box-sizing: border-box; font-family: "Segoe UI", Tahoma, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--white); line-height: 1.6; }
+    a { color: #f87171; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+    .hero { padding: 56px 0 40px; border-bottom: 1px solid var(--border); }
+    .tag { display: inline-block; color: var(--red); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.06em; text-transform: uppercase; }
+    h1 { font-size: clamp(1.9rem, 4vw, 3rem); margin: 10px 0 12px; line-height: 1.15; }
+    .bar { width: 84px; height: 5px; background: var(--red); margin: 16px 0; }
+    .lead { color: #d4d4d4; max-width: 720px; margin: 0; }
+    .nav { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    .btn { display: inline-block; padding: 9px 16px; border-radius: 6px; font-weight: 700; font-size: 0.9rem; border: 1px solid var(--border); background: var(--card); color: #fff; cursor: pointer; }
+    .btn-red { background: var(--red); border-color: var(--red); color: #fff; }
+    section { padding: 42px 0; border-bottom: 1px solid var(--border); }
+    section.light { background: var(--white); color: var(--ink); }
+    section.light .muted { color: #525252; }
+    section.light .box { background: #f5f5f5; border-color: #e5e5e5; color: var(--ink); }
+    h2 { font-size: 1.65rem; margin: 0 0 8px; }
+    .muted { color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-top: 22px; }
+    .box { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 18px; }
+    .num { color: var(--red); font-weight: 800; font-size: 1.25rem; margin-bottom: 6px; }
+    .box h3 { margin: 0 0 6px; font-size: 1.08rem; }
+    .code-wrap { position: relative; margin-top: 14px; }
+    pre { background: #090909; color: #f5f5f5; padding: 14px 16px; border-radius: 8px; border: 1px solid #2e2e2e; overflow-x: auto; font-family: Consolas, monospace; font-size: 0.88rem; margin: 0; }
+    .copy-btn { position: absolute; top: 8px; right: 8px; background: var(--red); color: #fff; border: none; border-radius: 5px; padding: 4px 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+    .lab-card { margin-top: 18px; }
+    .stop-banner { background: var(--red); color: #fff; border-radius: 10px; padding: 20px; margin-top: 18px; }
+    footer { padding: 28px 0; text-align: center; color: var(--muted); font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="tag">⚡ กฟภ. WORKSHOP • 120 นาที | DEMO นำ + GUIDED HANDS-ON</div>
+      <h1>อบรม Antigravity (AGY UI) กฟภ.</h1>
+      <div class="bar"></div>
+      <p class="lead">คู่มือเตรียมเครื่องก่อนเข้าอบรม (Pre-Install Checklist), Prompt ต้นแบบ Lab 1–4, ตัวอย่าง Skill และ Demo App สำหรับเจ้าหน้าที่ กฟภ. ระดับเขต</p>
+      <div class="nav">
+        <a class="btn btn-red" href="#setup">1. เตรียมเครื่องก่อนอบรม</a>
+        <a class="btn" href="#labs">2. Lab 1–4 & Prompt</a>
+        <a class="btn" href="skills/pea-news-checker/SKILL.md">ตัวอย่าง SKILL.md</a>
+        <a class="btn" href="labs/pea-tracker.html">เปิดดู Demo App (Lab 4)</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="setup" class="light">
+    <div class="container">
+      <h2>1. คู่มือการติดตั้งเครื่องมือ (Windows กฟภ.)</h2>
+      <div class="bar"></div>
+      <p class="muted">ติดตั้งให้พร้อมก่อนวันอบรม (หรือเตรียมสิทธิ์ติดตั้ง / ช่องทาง IT Support ไว้ล่วงหน้า)</p>
+
+      <div class="grid">
+        <div class="box">
+          <div class="num">01</div>
+          <h3>Antigravity (AGY UI)</h3>
+          <p class="muted">ติดตั้งแอป Antigravity และ Sign-in บัญชีให้เรียบร้อยก่อนเริ่มอบรม</p>
+        </div>
+        <div class="box">
+          <div class="num">02</div>
+          <h3>Git for Windows</h3>
+          <p class="muted">ดาวน์โหลดจาก <a href="https://git-scm.com/download/win" target="_blank" rel="noopener">git-scm.com</a> หรือติดตั้งผ่าน winget</p>
+        </div>
+        <div class="box">
+          <div class="num">03</div>
+          <h3>Python 3 (3.11+)</h3>
+          <p class="muted">ดาวน์โหลดจาก <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">python.org</a> (ติ๊ก <b>Add python.exe to PATH</b>)</p>
+        </div>
+        <div class="box">
+          <div class="num">04</div>
+          <h3>Node.js LTS</h3>
+          <p class="muted">ดาวน์โหลดรุ่น <b>LTS</b> จาก <a href="https://nodejs.org/" target="_blank" rel="noopener">nodejs.org</a> สำหรับรัน Playwright MCP</p>
+        </div>
+        <div class="box">
+          <div class="num">05</div>
+          <h3>สร้างโฟลเดอร์ Lab</h3>
+          <p class="muted">สร้างโฟลเดอร์เปล่า เช่น <code>D:\agy-lab</code> โดย <b>ไม่มีข้อมูลลับ</b> หรือไฟล์งานจริง</p>
+        </div>
+        <div class="box">
+          <div class="num">06</div>
+          <h3>สิทธิ์ติดตั้ง & Network</h3>
+          <p class="muted">หากเครื่องติดสิทธิ์ Admin หรือ Proxy ให้เตรียมติดต่อ IT Support ของเขตไว้ล่วงหน้า</p>
+        </div>
+      </div>
+
+      <h3 style="margin-top:28px;">คำสั่งติดตั้งด่วนผ่าน PowerShell (Winget)</h3>
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre>winget install --id Git.Git -e --source winget
+winget install --id Python.Python.3.12 -e --source winget
+winget install --id OpenJS.NodeJS.LTS -e --source winget</pre>
+      </div>
+
+      <h3 style="margin-top:22px;">คำสั่งตรวจความพร้อมก่อนเข้าห้องอบรม (เปิด PowerShell ใหม่หลังติดตั้ง)</h3>
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre>git --version; python --version; node --version; npx --version</pre>
+      </div>
+    </div>
+  </section>
+
+  <section id="labs">
+    <div class="container">
+      <h2>2. Lab 1–4 & Prompt ต้นแบบ</h2>
+      <div class="bar"></div>
+      <p class="muted">คัดลอก Prompt ด้านล่างไปใช้ใน Antigravity (AGY UI) ระหว่างเวิร์กชอปได้ทันที</p>
+
+      <div class="box lab-card">
+        <div class="num">LAB 1 • ตรวจเครื่องและติดตั้ง Playwright MCP</div>
+        <p class="muted">ฝึกกฎทอง: ให้ Agent ตรวจสภาพก่อน ห้ามติดตั้งทันทีจนกว่าเราจะอนุมัติ</p>
+        <div class="code-wrap">
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          <pre>ตรวจสภาพแวดล้อมก่อน (Git, Python, Node.js, Playwright MCP) ห้ามติดตั้งทันที
+สรุปสิ่งที่พบและสิ่งที่ขาดแล้วรออนุมัติ
+จากนั้นเมื่อฉันยืนยัน ให้ติดตั้งเฉพาะที่ขาด พร้อมทดสอบเปิดหน้าเว็บ 1 หน้าและรายงานผล</pre>
+        </div>
+      </div>
+
+      <div class="box lab-card">
+        <div class="num">LAB 2 • สร้าง Skill pea-news-checker ด้วย Playwright + /learn</div>
+        <p class="muted">อ่านข้อมูลสาธารณะเท่านั้น • ไม่ Login • จำกัด 5 ข่าวล่าสุด (<a href="skills/pea-news-checker/SKILL.md">ดูไฟล์ตัวอย่าง SKILL.md</a>)</p>
+        <div class="code-wrap">
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          <pre>ช่วยตรวจข่าว กฟภ. ล่าสุด 5 รายการจากหน้าเว็บสาธารณะ
+สรุปชื่อข่าว วันที่ และลิงก์ URL โดยใช้ skill pea-news-checker</pre>
+        </div>
+      </div>
+
+      <div class="box lab-card">
+        <div class="num">LAB 3 • ตั้งเวลาทำงานอัตโนมัติด้วย /schedule</div>
+        <p class="muted">เริ่มจากรอบทดสอบ 1 นาที → ตรวจ Error/Output → ค่อยตั้งงานประจำทุกวัน 08:30</p>
+        <div class="code-wrap">
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          <pre>/schedule ทดสอบรัน 1 นาที: เรียกใช้ skill pea-news-checker สรุป 5 ข่าวล่าสุด</pre>
+        </div>
+      </div>
+
+      <div class="box lab-card">
+        <div class="num">LAB 4 • สร้าง Demo Web App (pea-tracker.html)</div>
+        <p class="muted">ไฟล์ HTML เดียว ไม่ต้อง Build ใช้ข้อมูลจำลอง (<a href="labs/pea-tracker.html">เปิดลองเล่น pea-tracker.html</a>)</p>
+        <div class="code-wrap">
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          <pre>สร้างไฟล์ HTML เดียวชื่อ pea-tracker.html (ไม่ต้อง Build ใช้ข้อมูลจำลอง)
+สำหรับติดตามสถานะงานไฟฟ้าเขต (PEA Feeder Tracker)
+มีตารางสถานีต้นทาง (SUB-01 ปกติ, SUB-02 ตรวจสอบ) และปุ่ม + เพิ่มรายการ
+ออกแบบให้ Responsive เปิดได้ทันทีบน Browser</pre>
+        </div>
+      </div>
+
+      <div class="stop-banner">
+        <strong>STOP • กฎเหล็กความปลอดภัย (Security Hygiene)</strong>
+        <ul style="margin:8px 0 0; padding-left:20px;">
+          <li>ห้ามใส่รหัสผ่าน / Token / ข้อมูลส่วนบุคคลใน Prompt</li>
+          <li>ห้ามสั่งแก้ระบบ Production โดยตรง</li>
+          <li>ตรวจสิทธิ์ก่อนติดตั้งหรือดาวน์โหลดไฟล์</li>
+          <li>ให้มนุษย์ตรวจและอนุมัติก่อนส่งหรือเผยแพร่ทุกครั้ง</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      อบรม Antigravity (AGY UI) กฟภ. · เอกสารประกอบและตัวอย่างโค้ดสำหรับผู้เข้าอบรม
+    </div>
+  </footer>
+
+  <script>
+    function copyCode(btn) {
+      const text = btn.nextElementSibling.innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const old = btn.innerText;
+        btn.innerText = "Copied!";
+        setTimeout(() => btn.innerText = old, 1400);
+      });
+    }
+  </script>
+</body>
+</html>

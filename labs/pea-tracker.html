@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PEA Feeder Tracker — Demo Web App (Lab 4)</title>
+  <style>
+    :root {
+      --bg: #0f0f0f;
+      --surface: #1a1a1a;
+      --border: #2a2a2a;
+      --text: #ffffff;
+      --muted: #a3a3a3;
+      --red: #dc2626;
+      --ok: #16a34a;
+      --warn: #eab308;
+    }
+    * { box-sizing: border-box; font-family: "Segoe UI", Tahoma, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 20px; }
+    .wrap { max-width: 760px; margin: 0 auto; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; border-bottom: 2px solid var(--red); padding-bottom: 14px; margin-bottom: 20px; }
+    h1 { margin: 0; font-size: 1.35rem; letter-spacing: 0.5px; }
+    .badge { background: var(--red); color: #fff; font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 4px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 18px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; }
+    @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
+    input, select, button { padding: 10px 12px; border-radius: 6px; border: 1px solid var(--border); background: #111; color: #fff; font-size: 0.95rem; }
+    button { background: var(--red); border-color: var(--red); font-weight: 700; cursor: pointer; }
+    button:hover { opacity: 0.9; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--border); }
+    th { color: var(--red); font-size: 0.85rem; text-transform: uppercase; }
+    .pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; }
+    .ok { background: rgba(22, 163, 74, 0.2); color: #4ade80; }
+    .check { background: rgba(234, 179, 8, 0.2); color: #facc15; }
+    .err { color: #f87171; font-size: 0.85rem; margin-top: 8px; display: none; }
+    footer { color: var(--muted); font-size: 0.8rem; text-align: center; margin-top: 24px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <span class="badge">DEMO ONLY • ข้อมูลจำลอง</span>
+        <h1 style="margin-top:8px;">⚡ PEA FEEDER TRACKER</h1>
+      </div>
+      <div style="color:var(--muted); font-size:0.85rem;">Lab 4 • Single-File Web App</div>
+    </header>
+
+    <div class="card">
+      <div class="form-row">
+        <input id="subInput" type="text" placeholder="รหัสสถานีต้นทาง (เช่น SUB-03)" />
+        <select id="statusInput">
+          <option value="ปกติ">ปกติ</option>
+          <option value="ตรวจสอบ">ตรวจสอบ</option>
+        </select>
+        <button type="button" onclick="addFeeder()">+ เพิ่มรายการ</button>
+      </div>
+      <div id="errMsg" class="err">กรุณาระบุรหัสสถานีต้นทางก่อนเพิ่มรายการ</div>
+    </div>
+
+    <div class="card" style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr><th>สถานีต้นทาง</th><th>สถานะ</th><th>เวลาอัปเดต</th></tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+
+    <footer>สร้างจาก Prompt ต้นแบบ Lab 4 (ไม่ต้อง Build • เปิดได้ทันทีบน Browser)</footer>
+  </div>
+
+  <script>
+    const rows = [
+      { sub: "SUB-01", status: "ปกติ", time: "08:20" },
+      { sub: "SUB-02", status: "ตรวจสอบ", time: "08:18" }
+    ];
+    function render() {
+      document.getElementById("tbody").innerHTML = rows.map(r => `
+        <tr>
+          <td><strong>${r.sub}</strong></td>
+          <td><span class="pill ${r.status === "ปกติ" ? "ok" : "check"}">${r.status}</span></td>
+          <td style="color:var(--muted)">${r.time}</td>
+        </tr>
+      `).join("");
+    }
+    function addFeeder() {
+      const subEl = document.getElementById("subInput");
+      const errEl = document.getElementById("errMsg");
+      const sub = subEl.value.trim().toUpperCase();
+      if (!sub) { errEl.style.display = "block"; return; }
+      errEl.style.display = "none";
+      const now = new Date();
+      const time = now.toTimeString().slice(0, 5);
+      rows.unshift({ sub, status: document.getElementById("statusInput").value, time });
+      subEl.value = "";
+      render();
+    }
+    render();
+  </script>
+</body>
+</html>
