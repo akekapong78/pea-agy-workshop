@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ตัวอย่าง Skill: pea-fuel-ev-checker | กฟภ. Workshop</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --dark: #0f0f0f;
+      --text: #1f2937;
+      --muted: #52525b;
+      --red: #dc2626;
+      --border: #e5e7eb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', 'Noto Sans Thai', system-ui, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+    .container { max-width: 1020px; margin: 0 auto; padding: 0 20px; }
+    header {
+      background: var(--dark);
+      color: #fff;
+      padding: 36px 0 32px;
+      border-bottom: 4px solid var(--red);
+    }
+    .badge {
+      display: inline-block;
+      background: var(--red);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 4px;
+      letter-spacing: 0.4px;
+      margin-bottom: 10px;
+    }
+    h1 { margin: 0 0 8px; font-size: 30px; }
+    .sub { color: #d4d4d8; margin: 0 0 18px; }
+    .nav-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-block;
+      padding: 9px 16px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      border: 1px solid #3f3f46;
+      color: #fff;
+      background: #18181b;
+    }
+    .btn.primary { background: var(--red); border-color: var(--red); }
+    .btn:hover { opacity: 0.9; }
+    main { padding: 34px 0 60px; }
+    h2 { font-size: 22px; margin: 28px 0 10px; color: var(--dark); }
+    .bar { width: 56px; height: 4px; background: var(--red); margin-bottom: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 16px 0 26px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .card strong { color: var(--dark); display: block; margin-bottom: 4px; }
+    .card a { color: var(--red); font-weight: 600; text-decoration: none; font-size: 14px; }
+    .code-wrap {
+      position: relative;
+      background: #0f0f0f;
+      color: #f4f4f5;
+      border-radius: 10px;
+      padding: 16px;
+      margin: 12px 0 24px;
+      overflow-x: auto;
+    }
+    .code-wrap pre {
+      margin: 0;
+      font-family: 'Cascadia Code', Consolas, monospace;
+      font-size: 13.5px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .copy-btn {
+      position: sticky;
+      float: right;
+      background: #27272a;
+      color: #fff;
+      border: 1px solid #52525b;
+      border-radius: 6px;
+      padding: 5px 12px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: var(--red); border-color: var(--red); }
+    .tip {
+      background: #fef2f2;
+      border-left: 4px solid var(--red);
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-size: 14px;
+      margin: 14px 0;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="badge">LAB 2 • SKILL EXAMPLE</div>
+      <h1>pea-fuel-ev-checker</h1>
+      <p class="sub">ตัวอย่าง Skill มาตรฐานสำหรับดึงราคาน้ำมันจริง (Bangchak Open API) + ค่าชาร์จ EV (PEA Volta) พร้อมใช้งานทันที</p>
+      <div class="nav-row">
+        <a class="btn primary" href="../../index.html#labs">← กลับหน้าคู่มือหลัก</a>
+        <a class="btn" href="SKILL.md" target="_blank">เปิดไฟล์ดิบ SKILL.md</a>
+        <a class="btn" href="scripts/check_prices.py" target="_blank">เปิดไฟล์ดิบ check_prices.py</a>
+        <a class="btn" href="references/sample-output.md" target="_blank">เปิดตัวอย่าง Output</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2>1. โครงสร้างไฟล์ของ Skill</h2>
+    <div class="bar"></div>
+    <div class="grid">
+      <div class="card">
+        <strong>1) SKILL.md</strong>
+        <p style="margin:6px 0 10px; font-size:14px;">คู่มือ SOP หลักที่ Agent อ่านเมื่อเรียกใช้งาน พร้อมกฎความปลอดภัยและเกณฑ์ตรวจรับ</p>
+        <a href="SKILL.md" target="_blank">ดูไฟล์ SKILL.md →</a>
+      </div>
+      <div class="card">
+        <strong>2) scripts/check_prices.py</strong>
+        <p style="margin:6px 0 10px; font-size:14px;">สคริปต์ Python ดึงราคาน้ำมันจริงจาก Bangchak API (ใช้แค่ stdlib ไม่ต้องติดตั้ง library เพิ่ม)</p>
+        <a href="scripts/check_prices.py" target="_blank">ดูไฟล์ check_prices.py →</a>
+      </div>
+      <div class="card">
+        <strong>3) references/sample-output.md</strong>
+        <p style="margin:6px 0 10px; font-size:14px;">ตัวอย่างตารางผลลัพธ์มาตรฐานสำหรับอ้างอิงและต่อยอดเข้า Lab 3 / Lab 4</p>
+        <a href="references/sample-output.md" target="_blank">ดูตัวอย่าง Output →</a>
+      </div>
+    </div>
+
+    <h2>2. คำสั่งติดตั้ง Skill ตัวอย่างลงเครื่อง (1 บรรทัด ไม่ใช้สิทธิ์ Admin)</h2>
+    <div class="bar"></div>
+    <p>เปิด PowerShell แล้วรันคำสั่งนี้ เพื่อดาวน์โหลดทั้ง <code>SKILL.md</code> และ <code>scripts/check_prices.py</code> เข้าโฟลเดอร์ Skills ในเครื่องทันที:</p>
+    <div class="code-wrap">
+      <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+      <pre>$base = "$env:USERPROFILE\.claude\skills\pea-fuel-ev-checker"
+New-Item -ItemType Directory -Force -Path "$base\scripts", "$base\references" | Out-Null
+irm "https://akekapong78.github.io/pea-agy-workshop/skills/pea-fuel-ev-checker/SKILL.md" -OutFile "$base\SKILL.md"
+irm "https://akekapong78.github.io/pea-agy-workshop/skills/pea-fuel-ev-checker/scripts/check_prices.py" -OutFile "$base\scripts\check_prices.py"
+irm "https://akekapong78.github.io/pea-agy-workshop/skills/pea-fuel-ev-checker/references/sample-output.md" -OutFile "$base\references\sample-output.md"
+python "$base\scripts\check_prices.py"</pre>
+    </div>
+
+    <div class="tip">
+      <strong>Tip:</strong> หลังติดตั้งแล้ว ลองพิมพ์สั่ง Antigravity (AGY UI) ว่า: <code>ช่วยตรวจราคาน้ำมันและค่าชาร์จ EV วันนี้ โดยใช้ skill pea-fuel-ev-checker</code>
+    </div>
+
+    <h2>3. เนื้อหาไฟล์ SKILL.md</h2>
+    <div class="bar"></div>
+    <div class="code-wrap">
+      <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+      <pre>---
+name: pea-fuel-ev-checker
+description: ดึงราคาน้ำมันล่าสุดจากแหล่งข้อมูลสาธารณะและสรุปอัตราค่าชาร์จ EV (PEA Volta) เพื่อใช้คำนวณต้นทุนการเดินทางในระบบ PEA Fleet &amp; Mileage Log
+---
+
+# PEA Fuel &amp; EV Price Checker
+
+ตัวอย่าง Skill สำหรับ **Lab 2** ในการอบรม Antigravity (AGY UI) กฟภ. — แปลงงานตรวจราคาพลังงานประจำวันให้เป็น SOP มาตรฐาน เพื่อส่งต่อให้ **Lab 3 (`/schedule`)** และ **Lab 4 (`pea-fleet-log.html`)**
+
+## ขอบเขตและข้อห้าม (Security Hygiene)
+- อ่านเฉพาะข้อมูลสาธารณะ (Bangchak Public Oil Price API / หน้าเว็บ PEA Volta) เท่านั้น
+- **ห้าม** Login, กรอกรหัสผ่าน, Token หรือข้อมูลส่วนบุคคลลงในคำสั่งหรือสคริปต์
+- **ห้าม** ดาวน์โหลดไฟล์ติดตั้งหรือไฟล์แนบที่ไม่ทราบแหล่งที่มา
+
+## แหล่งข้อมูลสาธารณะ
+1. **ราคาน้ำมันวันนี้ (Bangchak Public API):** `https://oil-price.bangchak.co.th/ApiOilPrice2/th`
+2. **อัตราค่าชาร์จ EV สาธารณะ (PEA Volta):** `https://peavolta.pea.co.th/` (เปิดตรวจด้วย Playwright MCP เมื่อต้องการเช็กอัตราโปรโมชันล่าสุด)
+
+## ขั้นตอนปฏิบัติ
+1. **ดึงราคาน้ำมันล่าสุด:**
+   - รันสคริปต์ `python scripts/check_prices.py` เพื่อดึงราคาน้ำมันวันนี้และพรุ่งนี้จาก Bangchak API (หรือใช้ Playwright MCP เปิดหน้าเว็บสาธารณะหากต้องการตรวจสอบเพิ่มเติม)
+2. **สรุปอัตราค่าชาร์จ EV (PEA Volta):**
+   - ตรวจสอบอัตราอ้างอิงล่าสุดสำหรับรถ EV (เช่น DC Quick Charge On-Peak / Off-Peak และ AC Charger)
+3. **จัดรูปแบบผลลัพธ์:**
+   - สรุปเป็นตาราง Markdown สั้นกระชับ พร้อม **วันที่อัปเดต**, **ราคาต่อหน่วย (บาท/ลิตร หรือ บาท/kWh)**, **ส่วนต่างจากเมื่อวาน**, และ **URL แหล่งอ้างอิง**
+   - แสดงตัวเลขแนะนำสำหรับนำไปกรอกใน **PEA Fleet &amp; EV Mileage Log** ทันที
+
+## เกณฑ์ตรวจรับ
+- เรียกใช้ Skill ถูกตัวเมื่อสั่งตรวจราคาพลังงานประจำวัน
+- ได้ตัวเลขราคาต่อหน่วย, วันที่อัปเดต และ URL แหล่งอ้างอิงครบถ้วน
+- หากเข้าถึง API หรือหน้าเว็บไม่ได้ ให้แจ้งสาเหตุและทางแก้ชัดเจนแทนการเดาตัวเลข</pre>
+    </div>
+
+    <h2>4. ตัวอย่างผลลัพธ์จริงเมื่อรันสคริปต์</h2>
+    <div class="bar"></div>
+    <div class="code-wrap">
+      <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+      <pre>## สรุปราคาพลังงานประจำวันที่ 11/12/2569
+
+### 1. ราคาน้ำมันสาธารณะ (อ้างอิง Bangchak)
+| ประเภทเชื้อเพลิง | ราคาวันนี้ (บาท/ลิตร) | ราคาพรุ่งนี้ | เปลี่ยนแปลง |
+|---|---:|---:|---:|
+| ดีเซล B20 | 32.90 | 32.90 | 0.00 |
+| ไฮดีเซล S | 39.34 | 39.34 | 0.00 |
+| แก๊สโซฮอล์ 91 S EVO | 37.82 | 37.82 | 0.00 |
+| แก๊สโซฮอล์ 95 S EVO | 38.19 | 38.19 | 0.00 |
+
+### 2. อัตราค่าชาร์จ EV อ้างอิง (PEA Volta)
+| รูปแบบการชาร์จ | อัตราค่าบริการ | หน่วย |
+|---|---:|---|
+| PEA Volta DC Fast Charge (On-Peak) | 7.50 - 7.90 | บาท/kWh |
+| PEA Volta DC Fast Charge (Off-Peak) | 4.50 | บาท/kWh |
+| PEA Volta AC Normal Charge | 4.50 - 5.50 | บาท/kWh |</pre>
+    </div>
+  </main>
+
+  <script>
+    function copyCode(btn) {
+      const pre = btn.parentElement.querySelector('pre');
+      navigator.clipboard.writeText(pre.innerText).then(() => {
+        const old = btn.innerText;
+        btn.innerText = 'Copied!';
+        setTimeout(() => btn.innerText = old, 1500);
+      });
+    }
+  </script>
+</body>
+</html>
