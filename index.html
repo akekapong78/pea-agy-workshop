@@ -108,20 +108,44 @@
           <h3>สิทธิ์ติดตั้ง & Network</h3>
           <p class="muted">หากเครื่องติดสิทธิ์ Admin หรือ Proxy ให้เตรียมติดต่อ IT Support ของเขตไว้ล่วงหน้า</p>
         </div>
+        <div class="box">
+          <div class="num">07</div>
+          <h3>สมัครบัญชี GitHub</h3>
+          <p class="muted">สมัครฟรีที่ <a href="https://github.com/" target="_blank" rel="noopener">github.com</a> ไว้เก็บโค้ด แชร์ Skill และเปิดเว็บฟรีผ่าน GitHub Pages</p>
+        </div>
+        <div class="box">
+          <div class="num">08</div>
+          <h3>บัญชี Google (Sheets)</h3>
+          <p class="muted">เตรียมบัญชี Google ที่ใช้งาน Google Sheets &amp; Apps Script ได้สำหรับต่อ DB ใน Lab 4</p>
+        </div>
+        <div class="box">
+          <div class="num">09</div>
+          <h3>MCP ที่จำเป็น &amp; แนะนำ</h3>
+          <p class="muted"><b>Playwright MCP</b> (จำเป็นใน Lab 1 เปิดเว็บอัตโนมัติ) • <b>GitHub MCP</b> (จัดการ Repo) • <b>Context7</b> (อ่าน Doc โค้ดล่าสุด)</p>
+        </div>
       </div>
 
       <h3 style="margin-top:28px;">คำสั่งติดตั้งด่วนผ่าน PowerShell (Winget)</h3>
       <div class="code-wrap">
         <button class="copy-btn" onclick="copyCode(this)">Copy</button>
         <pre>winget install --id Git.Git -e --source winget
+winget install --id GitHub.cli -e --source winget
 winget install --id Python.Python.3.12 -e --source winget
 winget install --id OpenJS.NodeJS.LTS -e --source winget</pre>
+      </div>
+
+      <h3 style="margin-top:22px;">ตั้งค่า Git &amp; ล็อกอิน GitHub (ทำครั้งแรกครั้งเดียว)</h3>
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre>git config --global user.name "Your Name"
+git config --global user.email "your-email@example.com"
+gh auth login</pre>
       </div>
 
       <h3 style="margin-top:22px;">คำสั่งตรวจความพร้อมก่อนเข้าห้องอบรม (เปิด PowerShell ใหม่หลังติดตั้ง)</h3>
       <div class="code-wrap">
         <button class="copy-btn" onclick="copyCode(this)">Copy</button>
-        <pre>git --version; python --version; node --version; npx --version</pre>
+        <pre>git --version; gh --version; python --version; node --version; npx --version</pre>
       </div>
     </div>
   </section>
