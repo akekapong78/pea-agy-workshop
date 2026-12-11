@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PEA Fleet & EV Mileage Log — Demo Web App (Lab 4)</title>
+  <style>
+    :root {
+      --bg: #0f0f0f;
+      --surface: #181818;
+      --border: #2a2a2a;
+      --text: #ffffff;
+      --muted: #a3a3a3;
+      --red: #dc2626;
+    }
+    * { box-sizing: border-box; font-family: "Segoe UI", Tahoma, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 18px; }
+    .wrap { max-width: 860px; margin: 0 auto; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; border-bottom: 2px solid var(--red); padding-bottom: 14px; margin-bottom: 18px; }
+    .badge { background: var(--red); color: #fff; font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 4px; display: inline-block; }
+    h1 { margin: 8px 0 0; font-size: 1.35rem; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .stat { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+    .stat small { color: var(--muted); display: block; font-size: 0.8rem; }
+    .stat strong { font-size: 1.45rem; color: #fff; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+    label { font-size: 0.8rem; color: var(--muted); display: block; margin-bottom: 4px; }
+    input, select, button { width: 100%; padding: 10px 12px; border-radius: 6px; border: 1px solid var(--border); background: #111; color: #fff; font-size: 0.92rem; }
+    button { background: var(--red); border-color: var(--red); font-weight: 700; cursor: pointer; }
+    button:hover { opacity: 0.92; }
+    button.sec { background: #262626; border-color: #3a3a3a; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    th { color: var(--red); font-size: 0.78rem; text-transform: uppercase; }
+    .pill { padding: 3px 9px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; display: inline-block; }
+    .ev { background: rgba(34, 197, 94, 0.18); color: #4ade80; }
+    .fuel { background: rgba(234, 179, 8, 0.18); color: #facc15; }
+    .msg { font-size: 0.85rem; margin-top: 8px; color: #f87171; display: none; }
+    footer { color: var(--muted); font-size: 0.8rem; text-align: center; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <span class="badge">DEMO + GOOGLE SHEETS DB READY</span>
+        <h1>🚗 PEA FLEET & EV MILEAGE LOG</h1>
+      </div>
+      <div style="color:var(--muted); font-size:0.85rem;">Lab 4 • บันทึกการใช้รถราชการ กฟภ.</div>
+    </header>
+
+    <div class="stats">
+      <div class="stat"><small>เที่ยววิ่งทั้งหมด</small><strong id="statTrips">0</strong></div>
+      <div class="stat"><small>ระยะทางรวม (กม.)</small><strong id="statKm">0</strong></div>
+      <div class="stat"><small>ค่าพลังงานรวม (บาท)</small><strong id="statCost">0</strong></div>
+    </div>
+
+    <div class="card">
+      <div class="grid">
+        <div>
+          <label>ทะเบียนรถราชการ</label>
+          <select id="plate">
+            <option value="กข-1024 (EV)">กข-1024 (EV)</option>
+            <option value="กค-5580 (Diesel)">กค-5580 (Diesel)</option>
+            <option value="กง-9012 (EV)">กง-9012 (EV)</option>
+          </select>
+        </div>
+        <div>
+          <label>ผู้ใช้งาน / พขร.</label>
+          <input id="driver" type="text" placeholder="เช่น นายสมชาย" />
+        </div>
+        <div>
+          <label>ภารกิจ / จุดหมาย</label>
+          <input id="dest" type="text" placeholder="เช่น ตรวจหม้อแปลง กฟฟ.สาขา" />
+        </div>
+        <div>
+          <label>เลขไมล์ก่อนออก</label>
+          <input id="odoStart" type="number" placeholder="12400" />
+        </div>
+        <div>
+          <label>เลขไมล์หลังกลับ</label>
+          <input id="odoEnd" type="number" placeholder="12465" />
+        </div>
+        <div>
+          <label>ค่าพลังงาน (บาท)</label>
+          <input id="cost" type="number" placeholder="0" value="0" />
+        </div>
+      </div>
+      <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+        <button type="button" style="flex:1; min-width:180px;" onclick="saveTrip()">+ บันทึกการใช้รถ</button>
+        <button type="button" class="sec" style="width:auto;" onclick="toggleConfig()">ตั้งค่า Google Sheet URL</button>
+      </div>
+      <div id="errMsg" class="msg"></div>
+      <div id="sheetBox" style="display:none; margin-top:12px; border-top:1px solid var(--border); padding-top:12px;">
+        <label>Google Apps Script Web App URL (ว่างไว้ = โหมด Demo ในเครื่อง)</label>
+        <div style="display:flex; gap:8px;">
+          <input id="sheetUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
+          <button type="button" style="width:auto;" onclick="saveSheetUrl()">บันทึก URL</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr><th>ทะเบียน</th><th>ผู้ใช้งาน</th><th>จุดหมาย</th><th>ระยะทาง</th><th>พลังงาน</th><th>ค่าใช้จ่าย</th></tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+
+    <footer>สร้างจาก Lab 4 • รองรับทั้ง Demo ในเครื่อง และบันทึกจริงลง Google Sheets ผ่าน Apps Script (Code.gs)</footer>
+  </div>
+
+  <script>
+    const KEY = "pea_fleet_demo_v1";
+    const URL_KEY = "pea_fleet_sheet_url";
+    const defaults = [
+      { plate: "กข-1024 (EV)", driver: "เอกพงศ์", dest: "ตรวจสถานีไฟฟ้า 2", distance: 42, energyType: "EV", cost: 115 },
+      { plate: "กค-5580 (Diesel)", driver: "สมศักดิ์", dest: "ส่งเอกสาร กฟข.", distance: 68, energyType: "Diesel", cost: 240 }
+    ];
+    let rows = JSON.parse(localStorage.getItem(KEY) || "null") || defaults;
+    document.getElementById("sheetUrl").value = localStorage.getItem(URL_KEY) || "";
+
+    function render() {
+      document.getElementById("statTrips").innerText = rows.length;
+      document.getElementById("statKm").innerText = rows.reduce((s, r) => s + Number(r.distance || 0), 0).toLocaleString();
+      document.getElementById("statCost").innerText = rows.reduce((s, r) => s + Number(r.cost || 0), 0).toLocaleString();
+      document.getElementById("tbody").innerHTML = rows.map(r => `
+        <tr>
+          <td><strong>${r.plate}</strong></td>
+          <td>${r.driver}</td>
+          <td>${r.dest}</td>
+          <td>${r.distance} กม.</td>
+          <td><span class="pill ${r.energyType === "EV" ? "ev" : "fuel"}">${r.energyType}</span></td>
+          <td>฿${Number(r.cost || 0).toLocaleString()}</td>
+        </tr>
+      `).join("");
+    }
+
+    function toggleConfig() {
+      const el = document.getElementById("sheetBox");
+      el.style.display = el.style.display === "none" ? "block" : "none";
+    }
+
+    function saveSheetUrl() {
+      localStorage.setItem(URL_KEY, document.getElementById("sheetUrl").value.trim());
+      alert("บันทึก Google Sheet Web App URL แล้ว");
+    }
+
+    async function saveTrip() {
+      const err = document.getElementById("errMsg");
+      const plate = document.getElementById("plate").value;
+      const driver = document.getElementById("driver").value.trim();
+      const dest = document.getElementById("dest").value.trim();
+      const odoStart = Number(document.getElementById("odoStart").value);
+      const odoEnd = Number(document.getElementById("odoEnd").value);
+      const cost = Number(document.getElementById("cost").value || 0);
+
+      if (!driver || !dest || !odoStart || !odoEnd || odoEnd < odoStart) {
+        err.innerText = "กรุณากรอกชื่อ, จุดหมาย และเลขไมล์ให้ถูกต้อง (ไมล์หลัง >= ไมล์ก่อน)";
+        err.style.display = "block";
+        return;
+      }
+      err.style.display = "none";
+      const distance = odoEnd - odoStart;
+      const energyType = plate.includes("EV") ? "EV" : "Diesel";
+      const entry = { plate, driver, dest, distance, energyType, cost };
+
+      const sheetUrl = localStorage.getItem(URL_KEY);
+      if (sheetUrl) {
+        try {
+          await fetch(sheetUrl, {
+            method: "POST",
+            mode: "no-cors",
+            body: JSON.stringify({ plate, driver, destination: dest, odoStart, odoEnd, energyType, energyCost: cost })
+          });
+        } catch (e) { console.warn(e); }
+      }
+
+      rows.unshift(entry);
+      localStorage.setItem(KEY, JSON.stringify(rows));
+      document.getElementById("driver").value = "";
+      document.getElementById("dest").value = "";
+      document.getElementById("odoStart").value = "";
+      document.getElementById("odoEnd").value = "";
+      document.getElementById("cost").value = "0";
+      render();
+    }
+    render();
+  </script>
+</body>
+</html>
