@@ -244,7 +244,10 @@ gh auth login</pre>
 [System.Environment]::SetEnvironmentVariable("PEA_USER", "รหัสพนักงาน", "User")
 [System.Environment]::SetEnvironmentVariable("PEA_PASS", "รหัสผ่านของคุณ", "User")
 
-# 2. จากนั้นพิมพ์ตั้งกฎให้ AI จำ:
+# 2. ทดสอบเช็กค่าใน PowerShell (เปิดหน้าต่างใหม่หลังตั้งค่า)
+echo $env:PEA_USER
+
+# 3. จากนั้นพิมพ์ตั้งกฎให้ AI จำ:
 จำไว้เลยว่า ต่อไปถ้าต้องใช้ Username/Password ให้ไปดึงค่า PEA_USER และ PEA_PASS จาก Environment Variable (env) ได้เลย</pre>
           </div>
         </div>
