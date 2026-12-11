@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>เอาจริงดิ๊... — บอร์ดสุ่มการ์ด Post-it สร้างจริงผ่าน AGY Telegram</title>
+  <style>
+    :root {
+      --bg: #0f0f0f;
+      --surface: #181818;
+      --border: #2a2a2a;
+      --text: #ffffff;
+      --muted: #a3a3a3;
+      --red: #dc2626;
+    }
+    * { box-sizing: border-box; font-family: "Segoe UI", Tahoma, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 20px; }
+    .wrap { max-width: 1040px; margin: 0 auto; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; border-bottom: 2px solid var(--red); padding-bottom: 14px; margin-bottom: 20px; }
+    .badge { background: var(--red); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 4px 10px; border-radius: 4px; }
+    h1 { margin: 8px 0 4px; font-size: 1.6rem; }
+    .cat { margin-bottom: 22px; }
+    .cat h2 { font-size: 1.05rem; margin: 0 0 10px; color: #f5f5f5; }
+    .cards { display: flex; flex-wrap: wrap; gap: 10px; }
+    .postit {
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border: 2px solid transparent;
+      color: #111;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      user-select: none;
+    }
+    .postit:hover { transform: translateY(-2px); }
+    .postit.selected { border-color: #fff; box-shadow: 0 0 0 3px var(--red); transform: scale(1.03); }
+    .y { background: #fde047; }
+    .b { background: #93c5fd; }
+    .g { background: #86efac; }
+    .r { background: #fca5a5; }
+    .p { background: #d8b4fe; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 18px; margin-top: 20px; }
+    pre { background: #090909; color: #f5f5f5; padding: 14px; border-radius: 8px; border: 1px solid #2e2e2e; white-space: pre-wrap; font-family: Consolas, monospace; font-size: 0.9rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    button { padding: 10px 16px; border-radius: 6px; border: none; font-weight: 700; cursor: pointer; font-size: 0.92rem; }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-dark { background: #262626; color: #fff; border: 1px solid #3a3a3a; }
+    a { color: #f87171; text-decoration: none; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <span class="badge">LIVE DEMO • สั่งสร้างผ่าน AGY TELEGRAM</span>
+        <h1>🎲 "เอาจริงดิ๊..." — เลือก Post-it 3–5 การ์ด แล้วสั่ง AI สร้างสด!</h1>
+      </div>
+      <a href="../index.html">← กลับหน้าคู่มือหลัก</a>
+    </header>
+
+    <div class="cat">
+      <h2>🟡 1. ธีม / ตัวเอก</h2>
+      <div class="cards" id="c1"></div>
+    </div>
+    <div class="cat">
+      <h2>🔵 2. หน้าตา / รูปแบบแอป</h2>
+      <div class="cards" id="c2"></div>
+    </div>
+    <div class="cat">
+      <h2>🟢 3. ลูกเล่น / ฟีเจอร์</h2>
+      <div class="cards" id="c3"></div>
+    </div>
+    <div class="cat">
+      <h2>🔴 4. กติกาปั่นๆ</h2>
+      <div class="cards" id="c4"></div>
+    </div>
+    <div class="cat">
+      <h2>🟣 5. ช่องทาง Deploy จบงานจริง</h2>
+      <div class="cards" id="c5"></div>
+    </div>
+
+    <div class="panel">
+      <strong>Prompt พร้อมส่งเข้า AGY Telegram:</strong>
+      <pre id="promptOut">กดเลือกการ์ดด้านบนอย่างน้อย 3 ใบ (หรือกดสุ่ม)...</pre>
+      <div class="actions">
+        <button class="btn-red" onclick="copyPrompt()">📋 Copy Prompt ส่ง Telegram</button>
+        <button class="btn-dark" onclick="randomize()">🎲 สุ่มให้ 5 การ์ด</button>
+        <button class="btn-dark" onclick="clearAll()">ล้างที่เลือก</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const data = {
+      c1: { cls: "y", items: ["หม้อแปลงขี้เหงา", "บอสทวงงาน 16:59 น.", "ช่างไฟสายมู", "รถ EV กฟภ. แข่งประหยัดไฟ", "วันศุกร์บ่ายกับกาแฟแก้วที่ 3"] },
+      c2: { cls: "b", items: ["เกม Retro 8-bit", "วงล้อสุ่มชี้ชะตา", "Dashboard สไตล์ตลาดหุ้น", "แชทบอทกวนๆ", "Radar สแกนความเสี่ยง"] },
+      c3: { cls: "g", items: ["เสียงเอฟเฟกต์ Web Audio", "ปุ่ม Panic หนีหัวหน้า", "นับถอยหลังวันเงินเดือนออก", "สุ่มคำคมปลอบใจคน กฟภ.", "เก็บสถิติบนเครื่อง (LocalStorage)"] },
+      c4: { cls: "r", items: ["ถ้าเกิน 80% หน้าจอต้องสั่น!", "ทุกปุ่มต้องมี Emoji ⚡", "คิดคะแนนเป็นหน่วย แก้วกาแฟ ☕", "ห้ามใช้คำว่า ระบบ ทั้งหน้าเว็บ"] },
+      c5: { cls: "p", items: ["Deploy: Local (http.server)", "Deploy: Cloudflare Tunnel (TryCloudflare)", "Deploy: GitHub Pages (gh-pages)", "Deploy: Vercel (--prod)"] }
+    };
+
+    const selected = new Set();
+
+    Object.entries(data).forEach(([id, cfg]) => {
+      const box = document.getElementById(id);
+      cfg.items.forEach(label => {
+        const el = document.createElement("div");
+        el.className = `postit ${cfg.cls}`;
+        el.innerText = label;
+        el.onclick = () => {
+          if (selected.has(label)) { selected.delete(label); el.classList.remove("selected"); }
+          else { selected.add(label); el.classList.add("selected"); }
+          updatePrompt();
+        };
+        box.appendChild(el);
+      });
+    });
+
+    function updatePrompt() {
+      const out = document.getElementById("promptOut");
+      if (selected.size === 0) {
+        out.innerText = "กดเลือกการ์ดด้านบนอย่างน้อย 3 ใบ (หรือกดสุ่ม)...";
+        return;
+      }
+      const list = Array.from(selected).map(x => `[${x}]`).join(" + ");
+      out.innerText = `สร้าง single-file HTML ที่ D:\\coding\\pea-agy-workshop\\labs\\surprise-demo.html ธีมแดง-ดำ-ขาว ใช้งานได้จริงบนมือถือ โดยรวมไอเดียจากโจทย์นี้: ${list} และดำเนินการตามช่องทาง Deploy ที่เลือก แล้วส่งลิงก์กลับมาให้ฉันทันที`;
+    }
+
+    function randomize() {
+      clearAll();
+      Object.entries(data).forEach(([id, cfg]) => {
+        const idx = Math.floor(Math.random() * cfg.items.length);
+        const label = cfg.items[idx];
+        selected.add(label);
+        document.getElementById(id).children[idx].classList.add("selected");
+      });
+      updatePrompt();
+    }
+
+    function clearAll() {
+      selected.clear();
+      document.querySelectorAll(".postit.selected").forEach(el => el.classList.remove("selected"));
+      updatePrompt();
+    }
+
+    function copyPrompt() {
+      navigator.clipboard.writeText(document.getElementById("promptOut").innerText);
+      alert("Copy Prompt แล้ว! เอาไปวางใน AGY Telegram ได้เลย");
+    }
+  </script>
+</body>
+</html>

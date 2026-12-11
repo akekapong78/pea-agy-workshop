@@ -64,6 +64,8 @@
       <div class="nav">
         <a class="btn btn-red" href="#setup">1. เตรียมเครื่องก่อนอบรม</a>
         <a class="btn" href="#labs">2. Lab 1–4 ต่อเนื่อง</a>
+        <a class="btn" href="#deploy">3. Deploy 4 แบบ</a>
+        <a class="btn" href="labs/postit-demo.html">🎲 เกมการ์ด เอาจริงดิ๊...</a>
         <a class="btn" href="skills/pea-fuel-ev-checker/SKILL.md">ตัวอย่าง SKILL.md</a>
         <a class="btn" href="labs/pea-fleet-log.html">เปิดลองเล่น Fleet App</a>
         <a class="btn" href="labs/Code.gs">ดูโค้ด Google Sheets (Code.gs)</a>
@@ -218,6 +220,60 @@ gh auth login</pre>
           <li>ตรวจสิทธิ์ก่อนติดตั้งหรือดาวน์โหลดไฟล์</li>
           <li>ให้มนุษย์ตรวจและอนุมัติก่อนส่งหรือเผยแพร่ทุกครั้ง</li>
         </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="deploy" class="light">
+    <div class="container">
+      <h2>3. Deploy 4 แบบ — จบงานจริง ส่งมอบลิงก์ได้ทันที</h2>
+      <div class="bar"></div>
+      <p class="muted">เลือกวิธีเปิดใช้งานหรือส่งลิงก์ให้ทีม/ผู้เรียนตามสถานการณ์จริง</p>
+
+      <div class="grid">
+        <div class="box">
+          <div class="num">01 • LOCAL</div>
+          <h3>เปิดในเครื่อง (Offline/LAN)</h3>
+          <p class="muted">เปิดไฟล์ <code>.html</code> ตรงๆ หรือรัน Local Server สำหรับทดสอบในเครื่องตัวเอง</p>
+          <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            <pre>python -m http.server 8000</pre>
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="num">02 • CLOUDFLARE TUNNEL</div>
+          <h3>แชร์ลิงก์ชั่วคราวจากเครื่อง</h3>
+          <p class="muted">ยิงพอร์ต Local ออกเน็ตเป็น <code>https://*.trycloudflare.com</code> ทันที ไม่ต้อง Push โค้ด</p>
+          <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            <pre>cloudflared tunnel --url http://localhost:8000</pre>
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="num">03 • GITHUB PAGES</div>
+          <h3>เว็บฟรีถาวร (Static HTML)</h3>
+          <p class="muted">Push ขึ้นสาขา <code>gh-pages</code> ได้ลิงก์ <code>username.github.io/repo</code> เปิดบนมือถือได้ตลอด</p>
+          <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            <pre>git push origin main:gh-pages</pre>
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="num">04 • VERCEL</div>
+          <h3>Deploy โปรเจคเว็บเต็มรูปแบบ</h3>
+          <p class="muted">รองรับทั้ง Static HTML, Next.js และ Serverless API พร้อม HTTPS ทันที</p>
+          <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            <pre>npx vercel --prod</pre>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:24px;">
+        <a class="btn btn-red" href="labs/postit-demo.html">🎲 เปิดบอร์ดการ์ด "เอาจริงดิ๊..." (เลือกการ์ด + Deploy ส่ง Telegram)</a>
       </div>
     </div>
   </section>
