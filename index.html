@@ -183,6 +183,7 @@ gh auth login</pre>
 
       <div class="box lab-card">
         <div class="num">LAB 2 • สอนงานซ้ำเป็น SOP: สร้าง Skill pea-fuel-ev-checker</div>
+        <p class="muted"><strong>SOP (Standard Operating Procedure)</strong> คือ <strong>คู่มือขั้นตอนปฏิบัติงานมาตรฐาน</strong> ที่เขียนไว้ให้ AI ทำซ้ำได้เป๊ะเหมือนเดิมทุกครั้ง ไม่ต้องคอยสั่งใหม่</p>
         <p class="muted">ใช้ Playwright + <code>/learn</code> สอน AI ดึงราคาน้ำมัน/ค่าชาร์จ EV สาธารณะ (<a href="skills/pea-fuel-ev-checker/">ดูตัวอย่าง Skill พร้อมสคริปต์</a> | <a href="skills/pea-fuel-ev-checker/SKILL.md">SKILL.md</a>)</p>
         <div class="code-wrap">
           <button class="copy-btn" onclick="copyCode(this)">Copy</button>
@@ -274,6 +275,44 @@ gh auth login</pre>
 
       <div style="margin-top:24px;">
         <a class="btn btn-red" href="labs/postit-demo.html">🎲 เปิดบอร์ดการ์ด "เอาจริงดิ๊..." (เลือกการ์ด + Deploy ส่ง Telegram)</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="slash-commands">
+    <div class="container">
+      <h2>4. โพย Slash Commands ยอดนิยม (/) — สั่งเปลี่ยนโหมด Agent ทันที</h2>
+      <div class="bar"></div>
+      <p class="muted">แค่พิมพ์เครื่องหมาย <code>/</code> นำหน้าในช่องแชท ก็เปลี่ยนโหมดการทำงานของ Antigravity (AGY) ให้เหมาะกับงานได้ทันที</p>
+
+      <div class="grid">
+        <div class="box">
+          <div class="num">01 • คิดและวางแผน (ลดโอกาสโค้ดพัง)</div>
+          <p class="muted"><strong>/grill-me</strong> — ให้ AI ซักถามเคลียร์ Requirement ให้จบก่อนเริ่ม ไม่ต้องมานั่งแก้ทีหลัง</p>
+          <p class="muted"><strong>/plan</strong> — กางแผนการทำงานทีละขั้นให้เราอนุมัติก่อนลงมือแก้ไฟล์จริง</p>
+          <p class="muted" style="margin-bottom:0;"><strong>/boost</strong> — เจอโจทย์หิน บั๊กโหด ให้ AI คิดรอบด้านและเช็กงานเข้มขึ้น</p>
+        </div>
+
+        <div class="box">
+          <div class="num">02 • ลุยงานใหญ่ &amp; ทำงานแทนเรา</div>
+          <p class="muted"><strong>/goal</strong> — สั่งงานยาว/ข้ามคืน AI จะลุยทำต่อเนื่องและไม่ยอมหยุดจนกว่าจะถึงเป้า</p>
+          <p class="muted"><strong>/teamwork</strong> — แบ่งงานให้ทีม Agent หลายตัวช่วยกันทำพร้อมกัน</p>
+          <p class="muted"><strong>/schedule</strong> (หรือ <code>/automation</code>) — ตั้งเวลาให้ AI ทำงานซ้ำอัตโนมัติ เช่น สรุปรายงานทุกเช้า</p>
+          <p class="muted" style="margin-bottom:0; color:#b91c1c;"><strong>⚠ /swarm</strong> <em>(ยังไม่แนะนำมือใหม่ — อาจเปลือง Token)</em><br/>โหมด "เรียกรุม" (Multi-Agent Swarm) แตกงานใหญ่ให้หลาย Agent รันขนานพร้อมกัน เหมาะกับงานสเกลใหญ่ทั้งระบบ</p>
+        </div>
+
+        <div class="box">
+          <div class="num">03 • จัดการระบบ &amp; เพิ่มความฉลาด</div>
+          <p class="muted"><strong>/browser</strong> — เปิดเบราว์เซอร์ไปกดเว็บ เทสต์หน้าจอ หรือดึงข้อมูลให้เอง</p>
+          <p class="muted"><strong>/compact</strong> — คุยยาวจน Context แน่น ใช้สรุปบริบทให้กระชับ ไม่หลุดโฟกัส</p>
+          <p class="muted"><strong>/learn</strong> — สอนงาน/แก้บั๊กจบแล้ว บันทึกเป็น Skill ไว้ใช้ซ้ำครั้งหน้า</p>
+          <p class="muted" style="margin-bottom:0;"><strong>/plugin</strong> — จัดการติดตั้ง เปิด/ปิด หรือสร้าง Plugin รวมเครื่องมือและ Skills</p>
+        </div>
+      </div>
+
+      <div class="stop-banner" style="margin-top:20px;">
+        <strong>🔥 สูตรคอมโบแนะนำสำหรับเริ่มฟีเจอร์ใหม่:</strong><br/>
+        <code>/grill-me</code> (เคลียร์โจทย์ให้ชัด) ➜ <code>/plan</code> (วางแผนให้ชัวร์) ➜ <code>/goal</code> (ปล่อยลุยจนจบงาน)
       </div>
     </div>
   </section>
