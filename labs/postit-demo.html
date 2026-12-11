@@ -15,7 +15,7 @@
     }
     * { box-sizing: border-box; font-family: "Segoe UI", Tahoma, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); padding: 20px; }
-    .wrap { max-width: 1040px; margin: 0 auto; }
+    .wrap { max-width: 1080px; margin: 0 auto; }
     header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; border-bottom: 2px solid var(--red); padding-bottom: 14px; margin-bottom: 20px; }
     .badge { background: var(--red); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 4px 10px; border-radius: 4px; }
     h1 { margin: 8px 0 4px; font-size: 1.6rem; }
@@ -41,7 +41,41 @@
     .r { background: #fca5a5; }
     .p { background: #d8b4fe; }
     .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 18px; margin-top: 20px; }
-    pre { background: #090909; color: #f5f5f5; padding: 14px; border-radius: 8px; border: 1px solid #2e2e2e; white-space: pre-wrap; font-family: Consolas, monospace; font-size: 0.9rem; }
+    .panel-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .hint { color: var(--muted); font-size: 0.84rem; }
+    textarea {
+      width: 100%;
+      min-height: 120px;
+      background: #090909;
+      color: #f5f5f5;
+      padding: 14px;
+      border-radius: 8px;
+      border: 1px solid #3a3a3a;
+      font-family: Consolas, "Segoe UI", monospace;
+      font-size: 0.94rem;
+      line-height: 1.5;
+      resize: vertical;
+    }
+    textarea:focus { outline: none; border-color: var(--red); }
+    .custom-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px dashed #2e2e2e; }
+    .custom-row input {
+      flex: 1;
+      min-width: 220px;
+      background: #090909;
+      color: #fff;
+      border: 1px solid #3a3a3a;
+      border-radius: 6px;
+      padding: 9px 12px;
+      font-size: 0.9rem;
+    }
+    .custom-row select {
+      background: #262626;
+      color: #fff;
+      border: 1px solid #3a3a3a;
+      border-radius: 6px;
+      padding: 9px 10px;
+      font-size: 0.88rem;
+    }
     .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
     button { padding: 10px 16px; border-radius: 6px; border: none; font-weight: 700; cursor: pointer; font-size: 0.92rem; }
     .btn-red { background: var(--red); color: #fff; }
@@ -54,7 +88,7 @@
     <header>
       <div>
         <span class="badge">LIVE DEMO • สั่งสร้างผ่าน AGY TELEGRAM</span>
-        <h1>🎲 "เอาจริงดิ๊..." — เลือก Post-it 3–5 การ์ด แล้วสั่ง AI สร้างสด!</h1>
+        <h1>🎲 "เอาจริงดิ๊..." — เลือก Post-it ปั่นๆ แล้วสั่ง AI สร้างสด!</h1>
       </div>
       <a href="../index.html">← กลับหน้าคู่มือหลัก</a>
     </header>
@@ -81,72 +115,196 @@
     </div>
 
     <div class="panel">
-      <strong>Prompt พร้อมส่งเข้า AGY Telegram:</strong>
-      <pre id="promptOut">กดเลือกการ์ดด้านบนอย่างน้อย 3 ใบ (หรือกดสุ่ม)...</pre>
+      <div class="panel-head">
+        <strong>Prompt พร้อมส่งเข้า AGY Telegram (คลิกแก้ไขข้อความได้ทันที):</strong>
+        <span class="hint" id="editStatus">เลือกการ์ดด้านบน หรือพิมพ์แก้ข้อความในกล่องได้เลย</span>
+      </div>
+      <textarea id="promptOut" placeholder="กดเลือกการ์ดด้านบนอย่างน้อย 3 ใบ (หรือกดสุ่ม)..."></textarea>
       <div class="actions">
-        <button class="btn-red" onclick="copyPrompt()">📋 Copy Prompt ส่ง Telegram</button>
+        <button class="btn-red" id="copyBtn" onclick="copyPrompt()">📋 Copy Prompt ส่ง Telegram</button>
         <button class="btn-dark" onclick="randomize()">🎲 สุ่มให้ 5 การ์ด</button>
+        <button class="btn-dark" onclick="resetFromCards()">↺ รีเซ็ตตามการ์ดที่เลือก</button>
         <button class="btn-dark" onclick="clearAll()">ล้างที่เลือก</button>
+      </div>
+
+      <div class="custom-row">
+        <select id="customCat">
+          <option value="c1">🟡 ธีม/ตัวเอก</option>
+          <option value="c2">🔵 รูปแบบแอป</option>
+          <option value="c3">🟢 ลูกเล่น/ฟีเจอร์</option>
+          <option value="c4" selected>🔴 กติกาปั่นๆ</option>
+        </select>
+        <input id="customText" type="text" placeholder="พิมพ์เพิ่มการ์ดสดๆ จากไอเดียในห้อง..." onkeydown="if(event.key==='Enter') addCustomCard()" />
+        <button class="btn-dark" onclick="addCustomCard()">+ เพิ่มการ์ด</button>
       </div>
     </div>
   </div>
 
   <script>
     const data = {
-      c1: { cls: "y", items: ["หม้อแปลงขี้เหงา", "บอสทวงงาน 16:59 น.", "ช่างไฟสายมู", "รถ EV กฟภ. แข่งประหยัดไฟ", "วันศุกร์บ่ายกับกาแฟแก้วที่ 3"] },
-      c2: { cls: "b", items: ["เกม Retro 8-bit", "วงล้อสุ่มชี้ชะตา", "Dashboard สไตล์ตลาดหุ้น", "แชทบอทกวนๆ", "Radar สแกนความเสี่ยง"] },
-      c3: { cls: "g", items: ["เสียงเอฟเฟกต์ Web Audio", "ปุ่ม Panic หนีหัวหน้า", "นับถอยหลังวันเงินเดือนออก", "สุ่มคำคมปลอบใจคน กฟภ.", "เก็บสถิติบนเครื่อง (LocalStorage)"] },
-      c4: { cls: "r", items: ["ถ้าเกิน 80% หน้าจอต้องสั่น!", "ทุกปุ่มต้องมี Emoji ⚡", "คิดคะแนนเป็นหน่วย แก้วกาแฟ ☕", "ห้ามใช้คำว่า ระบบ ทั้งหน้าเว็บ"] },
-      c5: { cls: "p", items: ["Deploy: Local (http.server)", "Deploy: Cloudflare Tunnel (TryCloudflare)", "Deploy: GitHub Pages (gh-pages)", "Deploy: Vercel (--prod)"] }
+      c1: {
+        cls: "y",
+        items: [
+          "หม้อแปลงขี้เหงา",
+          "บอสทวงงาน 16:59 น.",
+          "ช่างไฟสายมู",
+          "รถ EV กฟภ. แข่งประหยัดไฟ",
+          "วันศุกร์บ่ายกับกาแฟแก้วที่ 3",
+          "สายไฟพันกันเหมือนความรัก",
+          "นกเกาะสายไฟ 22kV",
+          "แอร์ห้องประชุมหนาวระดับขั้วโลก",
+          "มิเตอร์หมุนติ้วตอนสิ้นเดือน",
+          "เครื่องปริ้นท์งอแงตอนจะส่งเอกสาร",
+          "ระบบล่มตอน 16:55 น.",
+          "KPI ไตรมาสสุดท้าย"
+        ]
+      },
+      c2: {
+        cls: "b",
+        items: [
+          "เกม Retro 8-bit",
+          "วงล้อสุ่มชี้ชะตา",
+          "Dashboard สไตล์ตลาดหุ้น",
+          "แชทบอทกวนๆ",
+          "Radar สแกนความเสี่ยง",
+          "เครื่องคิดเลขสายมู",
+          "ตู้กาชาปองสุ่มดวง",
+          "เกมตีตุ่นแก้บั๊ก",
+          "หน้าจอ Cockpit ยานอวกาศ",
+          "เกม Flappy Bird หลบเสาไฟ",
+          "นาฬิกาจับเวลาถอยหลังเลิกงาน"
+        ]
+      },
+      c3: {
+        cls: "g",
+        items: [
+          "เสียงเอฟเฟกต์ Web Audio",
+          "ปุ่ม Panic หนีหัวหน้า",
+          "นับถอยหลังวันเงินเดือนออก",
+          "สุ่มคำคมปลอบใจคน กฟภ.",
+          "เก็บสถิติบนเครื่อง (LocalStorage)",
+          "เอฟเฟกต์พลุ Confetti เวลากดสำเร็จ",
+          "ปุ่มสุ่มข้ออ้างลาป่วยสุดเนียน",
+          "โหมด Boss เดินผ่าน (กด Space ซ่อนเป็น Excel)",
+          "สร้าง QR Code แชร์ให้เพื่อน",
+          "ระบบ Rank ยศ เด็กฝึกงาน → เทพเจ้า กฟภ."
+        ]
+      },
+      c4: {
+        cls: "r",
+        items: [
+          "ถ้าเกิน 80% หน้าจอต้องสั่น!",
+          "ทุกปุ่มต้องมี Emoji ⚡",
+          "คิดคะแนนเป็นหน่วย แก้วกาแฟ ☕",
+          "ห้ามใช้คำว่า ระบบ ทั้งหน้าเว็บ",
+          "ปุ่มตกลงต้องวิ่งหนีเมาส์ 3 ครั้งก่อนกดได้",
+          "ตัวอักษรต้องเด้งดึ๋งตามจังหวะ",
+          "ทุกข้อความต้องลงท้ายด้วย 'นะจ๊ะ ⚡'",
+          "มีตัวนับ 'จำนวนครั้งที่ถอนหายใจ' มุมขวา",
+          "ถ้าไม่กดภายใน 10 วิ หน้าจอจะค่อยๆ เอียง"
+        ]
+      },
+      c5: {
+        cls: "p",
+        items: [
+          "Deploy: Local (http.server)",
+          "Deploy: Cloudflare Tunnel (TryCloudflare)",
+          "Deploy: GitHub Pages (gh-pages)",
+          "Deploy: Vercel (--prod)"
+        ]
+      }
     };
 
     const selected = new Set();
+    const out = document.getElementById("promptOut");
+    const editStatus = document.getElementById("editStatus");
+    let manuallyEdited = false;
+
+    out.addEventListener("input", () => {
+      manuallyEdited = true;
+      editStatus.innerText = "✏️ แก้ไขข้อความด้วยตัวเองอยู่ (กด 'รีเซ็ตตามการ์ด' หากต้องการสร้างใหม่)";
+    });
+
+    function createPostit(box, cls, label, autoSelect = false) {
+      const el = document.createElement("div");
+      el.className = `postit ${cls}`;
+      el.innerText = label;
+      el.onclick = () => {
+        if (selected.has(label)) { selected.delete(label); el.classList.remove("selected"); }
+        else { selected.add(label); el.classList.add("selected"); }
+        manuallyEdited = false;
+        updatePrompt();
+      };
+      box.appendChild(el);
+      if (autoSelect) {
+        selected.add(label);
+        el.classList.add("selected");
+        manuallyEdited = false;
+        updatePrompt();
+      }
+    }
 
     Object.entries(data).forEach(([id, cfg]) => {
       const box = document.getElementById(id);
-      cfg.items.forEach(label => {
-        const el = document.createElement("div");
-        el.className = `postit ${cfg.cls}`;
-        el.innerText = label;
-        el.onclick = () => {
-          if (selected.has(label)) { selected.delete(label); el.classList.remove("selected"); }
-          else { selected.add(label); el.classList.add("selected"); }
-          updatePrompt();
-        };
-        box.appendChild(el);
-      });
+      cfg.items.forEach(label => createPostit(box, cfg.cls, label));
     });
 
+    function addCustomCard() {
+      const input = document.getElementById("customText");
+      const label = input.value.trim();
+      if (!label) return;
+      const catId = document.getElementById("customCat").value;
+      const box = document.getElementById(catId);
+      createPostit(box, data[catId].cls, label, true);
+      input.value = "";
+    }
+
     function updatePrompt() {
-      const out = document.getElementById("promptOut");
+      if (manuallyEdited) return;
       if (selected.size === 0) {
-        out.innerText = "กดเลือกการ์ดด้านบนอย่างน้อย 3 ใบ (หรือกดสุ่ม)...";
+        out.value = "";
+        editStatus.innerText = "เลือกการ์ดด้านบน หรือพิมพ์แก้ข้อความในกล่องได้เลย";
         return;
       }
       const list = Array.from(selected).map(x => `[${x}]`).join(" + ");
-      out.innerText = `สร้าง single-file HTML ที่ D:\\coding\\pea-agy-workshop\\labs\\surprise-demo.html ธีมแดง-ดำ-ขาว ใช้งานได้จริงบนมือถือ โดยรวมไอเดียจากโจทย์นี้: ${list} และดำเนินการตามช่องทาง Deploy ที่เลือก แล้วส่งลิงก์กลับมาให้ฉันทันที`;
+      out.value = `สร้าง single-file HTML ที่ D:\\coding\\pea-agy-workshop\\labs\\surprise-demo.html ธีมแดง-ดำ-ขาว ใช้งานได้จริงบนมือถือ โดยรวมไอเดียจากโจทย์นี้: ${list} และดำเนินการตามช่องทาง Deploy ที่เลือก แล้วส่งลิงก์กลับมาให้ฉันทันที`;
+      editStatus.innerText = `เลือกแล้ว ${selected.size} การ์ด (คลิกแก้ข้อความในกล่องก่อน Copy ได้เลย)`;
+    }
+
+    function resetFromCards() {
+      manuallyEdited = false;
+      updatePrompt();
     }
 
     function randomize() {
       clearAll();
       Object.entries(data).forEach(([id, cfg]) => {
-        const idx = Math.floor(Math.random() * cfg.items.length);
-        const label = cfg.items[idx];
-        selected.add(label);
-        document.getElementById(id).children[idx].classList.add("selected");
+        const box = document.getElementById(id);
+        const idx = Math.floor(Math.random() * box.children.length);
+        const el = box.children[idx];
+        selected.add(el.innerText);
+        el.classList.add("selected");
       });
+      manuallyEdited = false;
       updatePrompt();
     }
 
     function clearAll() {
       selected.clear();
       document.querySelectorAll(".postit.selected").forEach(el => el.classList.remove("selected"));
+      manuallyEdited = false;
       updatePrompt();
     }
 
     function copyPrompt() {
-      navigator.clipboard.writeText(document.getElementById("promptOut").innerText);
-      alert("Copy Prompt แล้ว! เอาไปวางใน AGY Telegram ได้เลย");
+      const txt = out.value.trim();
+      if (!txt) return;
+      navigator.clipboard.writeText(txt).then(() => {
+        const btn = document.getElementById("copyBtn");
+        const old = btn.innerText;
+        btn.innerText = "✅ Copied!";
+        setTimeout(() => btn.innerText = old, 1600);
+      });
     }
   </script>
 </body>
