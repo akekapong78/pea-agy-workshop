@@ -56,7 +56,7 @@
       <div class="bar"></div>
       <p class="lead">คู่มือเตรียมเครื่องและแบบฝึกหัดต่อเนื่อง: <b>เตรียมเครื่อง (Lab 1) → สร้าง Skill ดึงราคาพลังงาน (Lab 2) → ตั้งรันอัตโนมัติ 08:30 (Lab 3) → สร้างเว็บจอง/บันทึกเลขไมล์รถราชการ + Google Sheets DB (Lab 4)</b></p>
       <div class="flow">
-        <span class="active">1. ตรวจเครื่อง + Playwright</span> →
+        <span class="active">1. /browser + สร้างไฟล์ Excel</span> →
         <span>2. Skill เช็กราคาพลังงาน</span> →
         <span>3. /schedule 08:30</span> →
         <span>4. Fleet Web App + Google Sheets</span>
@@ -123,7 +123,7 @@
         <div class="box">
           <div class="num">09</div>
           <h3>MCP ที่จำเป็น &amp; แนะนำ</h3>
-          <p class="muted"><b>Playwright MCP</b> (จำเป็นใน Lab 1 เปิดเว็บอัตโนมัติ) • <b>GitHub MCP</b> (จัดการ Repo) • <b>Context7</b> (อ่าน Doc โค้ดล่าสุด)</p>
+          <p class="muted"><b>Playwright MCP</b> <em>(Optional — ใน AGY UI ใช้ <code>/browser</code> ได้เลย ไม่ต้องลงเพิ่ม)</em> • <b>GitHub MCP</b> (จัดการ Repo) • <b>Context7</b> (อ่าน Doc โค้ดล่าสุด)</p>
         </div>
       </div>
 
@@ -199,7 +199,7 @@ gh auth login</pre>
       <div class="box lab-card">
         <div class="num">LAB 2 • สอนงานซ้ำเป็น SOP: สร้าง Skill pea-fuel-ev-checker</div>
         <p class="muted"><strong>SOP (Standard Operating Procedure)</strong> คือ <strong>คู่มือขั้นตอนปฏิบัติงานมาตรฐาน</strong> ที่เขียนไว้ให้ AI ทำซ้ำได้เป๊ะเหมือนเดิมทุกครั้ง ไม่ต้องคอยสั่งใหม่</p>
-        <p class="muted">ใช้ Playwright + <code>/learn</code> สอน AI ดึงราคาน้ำมัน/ค่าชาร์จ EV สาธารณะ (<a href="skills/pea-fuel-ev-checker/">ดูตัวอย่าง Skill พร้อมสคริปต์</a> | <a href="skills/pea-fuel-ev-checker/SKILL.md">SKILL.md</a>)</p>
+        <p class="muted">ใช้ <code>/browser</code> + <code>/learn</code> สอน AI ดึงราคาน้ำมัน/ค่าชาร์จ EV สาธารณะ (<a href="skills/pea-fuel-ev-checker/">ดูตัวอย่าง Skill พร้อมสคริปต์</a> | <a href="skills/pea-fuel-ev-checker/SKILL.md">SKILL.md</a>)</p>
         <div class="code-wrap">
           <button class="copy-btn" onclick="copyCode(this)">Copy</button>
           <pre>ช่วยตรวจราคาน้ำมันและอัตราค่าชาร์จ EV สาธารณะล่าสุดวันนี้

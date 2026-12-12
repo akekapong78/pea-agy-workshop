@@ -24,11 +24,11 @@ pea-fuel-ev-checker/
 
 ## แหล่งข้อมูลสาธารณะ
 1. **ราคาน้ำมันวันนี้ (Bangchak Public API):** `https://oil-price.bangchak.co.th/ApiOilPrice2/th`
-2. **อัตราค่าชาร์จ EV สาธารณะ (PEA Volta):** `https://peavolta.pea.co.th/` (เปิดตรวจด้วย Playwright MCP เมื่อต้องการเช็กอัตราโปรโมชันล่าสุด)
+2. **อัตราค่าชาร์จ EV สาธารณะ (PEA Volta):** `https://peavolta.pea.co.th/` (เปิดตรวจด้วย `/browser` หรือ Playwright MCP เมื่อต้องการเช็กอัตราโปรโมชันล่าสุด)
 
 ## ขั้นตอนปฏิบัติ
 1. **ดึงราคาน้ำมันล่าสุด:**
-   - รันสคริปต์ `python scripts/check_prices.py` เพื่อดึงราคาน้ำมันวันนี้และพรุ่งนี้จาก Bangchak API (หรือใช้ Playwright MCP เปิดหน้าเว็บสาธารณะหากต้องการตรวจสอบเพิ่มเติม)
+   - รันสคริปต์ `python scripts/check_prices.py` เพื่อดึงราคาน้ำมันวันนี้และพรุ่งนี้จาก Bangchak API (หรือใช้ `/browser` / Playwright MCP เปิดหน้าเว็บสาธารณะหากต้องการตรวจสอบเพิ่มเติม)
 2. **สรุปอัตราค่าชาร์จ EV (PEA Volta):**
    - ตรวจสอบอัตราอ้างอิงล่าสุดสำหรับรถ EV (เช่น DC Quick Charge On-Peak / Off-Peak และ AC Charger)
 3. **จัดรูปแบบผลลัพธ์:**
